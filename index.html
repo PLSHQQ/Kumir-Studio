@@ -18,50 +18,31 @@
 #hidden-workspace:not([hidden]){display:block;position:fixed;inset:0;z-index:2147483647;width:100vw;height:100dvh;background:#f4f4f4;border:0;border-radius:0;cursor:default}
 body.screen-hidden{overflow:hidden}body.screen-hidden>*:not(#hidden-workspace){visibility:hidden!important} .topbar{height:auto;min-height:58px;padding:8px max(16px,4vw);gap:10px;flex-wrap:wrap}.topbar nav{gap:16px}.top-tools{gap:6px}.top-tools button{margin:0;padding:7px 10px}.brand{white-space:nowrap}.page-title{font-size:clamp(23px,3vw,32px);line-height:1.15;margin:0 0 12px}.section{scroll-margin-top:82px}#generator{padding-top:18px;padding-bottom:24px}.workspace{grid-template-columns:minmax(200px,245px) minmax(0,1fr);margin:0;padding:0;gap:12px;background:transparent;border:0;box-shadow:none}.modes{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.modes .mode{flex:none;padding:7px 11px;font-size:.94rem;min-height:40px}.controls,.canvas-area{padding:10px;border-radius:12px}.controls{align-self:start}.controls .panel{margin:0}.controls .tools{display:flex;gap:6px;flex-wrap:wrap}.controls .tool{padding:6px 9px;min-height:40px}.settings{margin-top:7px;padding-top:7px}.settings summary,.text-examples summary,.note summary{cursor:pointer;font-weight:700}.settings label:first-of-type{margin-top:6px}.field-reset{display:flex;flex-direction:column;gap:5px;margin-top:8px}.field-reset button{margin:0}.canvas-head{margin:0 0 7px}.canvas-head>div:first-child{min-width:0}.canvas-head strong{font-size:1rem}.canvas-actions button,.canvas-actions a{min-height:38px}.wall-controls{margin-bottom:6px}.wall-controls #wall-help{font-size:.82rem}.grid-shell{padding:4px;display:grid;place-items:center}.grid-shell .pixel-grid{width:min(100%,560px)}.legend{padding:6px 0;margin:0;gap:8px}.legend>span:not(.route){display:none}#sim-info:empty,#own-result:empty{display:none}.code-section,.robot-workshop,.help{padding-top:22px;padding-bottom:22px}.code-section .section-title{margin-bottom:10px}.code-section .section-title h2,.robot-workshop h2{font-size:clamp(22px,3vw,29px);line-height:1.2}.code-tabs{margin-bottom:8px}.code-options{margin-bottom:8px}.help .note{margin:0 0 8px;padding:8px 12px}.help .note p{margin:8px 0 2px}.offline-bar{gap:6px 14px;padding-block:12px}.offline-bar span{font-size:.84rem}#robot-workshop textarea{margin-top:5px}
 @media(max-width:720px){.topbar nav{display:flex;order:3;flex-basis:100%;font-size:.83rem}.workspace{grid-template-columns:1fr;gap:6px}.controls,.canvas-area{padding:7px 9px}.modes{margin-bottom:7px}.canvas-actions button,.canvas-actions a,.controls .tool{min-height:42px}.topbar .top-tools button{min-height:37px}.section{scroll-margin-top:104px}#generator{padding-top:12px}.wall-controls button{min-height:40px}.grid-shell{padding:2px}.grid-shell .pixel-grid{width:min(100%,calc(100vw - 56px))}}</style><style>.prompt-status{display:none;margin:11px 0 0;padding:10px 12px;border-radius:10px;background:#eefbd0;color:#253000;font-size:.78rem;font-weight:800}.prompt-status.show{display:block}</style><style>
-.welcome{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:24px;color:#eff4ff;background:radial-gradient(ellipse at 75% 25%,#25254e 0%,transparent 57%),#0b1020;overflow:auto}
-.welcome[open]{display:flex;animation:welcomeIn .48s ease both}
-.welcome::backdrop{background:transparent}
-body:has(.welcome[open]){overflow:hidden}
-.welcome-layout{width:min(920px,100%);margin:auto;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(8px,2vw,24px)}
-.welcome-copy{animation:welcomeRise .68s .08s cubic-bezier(.19,1,.22,1) both}
-.welcome-label{color:#cafa42;font:700 .77rem/1.3 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
-.welcome h2{color:#eff4ff;font-size:clamp(2.6rem,6.2vw,5.7rem);line-height:.98;letter-spacing:-.065em}
-.welcome h2 span{color:#cafa42}
-.welcome-subtitle{color:#bfc7e1;font-size:1.02rem;max-width:29ch;margin:20px 0 26px}
-.welcome-start{min-height:48px;color:#101721;background:#cafa42;gap:12px}
-.welcome-start:focus-visible{outline:2px solid #fff;outline-offset:5px}
-.welcome-art{width:100%;max-width:410px;justify-self:center;display:block;filter:drop-shadow(0 26px 36px #05071580);animation:welcomeRise .8s .13s cubic-bezier(.19,1,.22,1) both}
-.welcome-route{stroke-dasharray:440;stroke-dashoffset:440;animation:welcomeDraw 1.15s .26s cubic-bezier(.25,.55,.3,1) forwards}
-.welcome[open].leaving{animation:welcomeOut .35s ease both}
-@keyframes welcomeIn{from{opacity:0}to{opacity:1}}
-@keyframes welcomeRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes welcomeDraw{to{stroke-dashoffset:0}}
-@keyframes welcomeOut{to{opacity:0}}
-@media(max-width:680px){.welcome-layout{grid-template-columns:1fr;text-align:center;gap:20px}.welcome-art{width:min(230px,58vw)}.welcome-subtitle{margin:14px auto 20px}.welcome-label{margin-bottom:13px}}
-@media(max-height:500px) and (max-width:680px){.welcome-art{display:none}}
-@media(prefers-reduced-motion:reduce){.welcome[open],.welcome-copy,.welcome-art,.welcome-route,.welcome[open].leaving{animation:none}.welcome-route{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference){
+  html:not(:has(:target)) #generator .page-title,
+  html:not(:has(:target)) #generator .modes,
+  html:not(:has(:target)) #generator .workspace{
+    animation:studio-arrive .55s cubic-bezier(.22,1,.36,1) both;
+  }
+  html:not(:has(:target)) #generator .modes{animation-delay:.045s}
+  html:not(:has(:target)) #generator .workspace{animation-delay:.09s}
+  html:not(:has(:target)) .topbar::after{
+    content:"";position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none;
+    background:linear-gradient(90deg,transparent 4%,#8b6cff 32%,#62e2e8 61%,#cafa42 82%,transparent 99%);
+    transform-origin:left;animation:studio-trace .74s cubic-bezier(.22,1,.36,1) both;
+  }
+}
+@keyframes studio-arrive{
+  from{opacity:.42;translate:0 10px}
+  to{opacity:1;translate:0 0}
+}
+@keyframes studio-trace{
+  0%{opacity:0;transform:scaleX(.12)}
+  36%{opacity:.9}
+  78%{opacity:.65}
+  100%{opacity:0;transform:scaleX(1)}
+}
 </style></head><body>
-<dialog class="welcome" id="welcome" aria-labelledby="welcome-heading">
-  <div class="welcome-layout">
-    <div class="welcome-copy">
-      <p class="welcome-label">КуМир Studio</p>
-      <h2 id="welcome-heading">Привет,<br><span>Анатолий!</span></h2>
-      <p class="welcome-subtitle">Нарисуй маршрут и посмотри, как Робот выполнит его по твоему коду.</p>
-      <button type="button" class="button welcome-start" id="welcome-start" autofocus>К полю Робота <span aria-hidden="true">→</span></button>
-    </div>
-    <svg class="welcome-art" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
-      <defs><pattern id="welcome-grid" width="36" height="36" x="18" y="6" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#394365"/></pattern><linearGradient id="welcome-line"><stop stop-color="#8b6cff"/><stop offset="1" stop-color="#cafa42"/></linearGradient></defs>
-      <rect x="1" y="1" width="358" height="298" rx="26" fill="#141b32" stroke="#566184"/>
-      <rect x="18" y="24" width="324" height="252" rx="10" fill="url(#welcome-grid)"/>
-      <path d="M72 222h72v-72h72v-72h72" fill="none" stroke="#293250" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="welcome-route" d="M72 222h72v-72h72v-72h72" fill="none" stroke="url(#welcome-line)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M109 60h70m73 120v67" stroke="#68749e" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="72" cy="222" r="7" fill="#b093ff"/>
-      <rect x="266" y="56" width="44" height="44" rx="12" fill="#cafa42"/>
-      <path d="M277 78h20m-7-7 7 7-7 7" fill="none" stroke="#162130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </div>
-</dialog>
 <header class="topbar"><a class="brand" href="#top"><span class="mark">К</span><span>КуМир <b>Studio</b></span></a><nav aria-label="Разделы"><a href="#draw">Поле</a><a href="#result">Код</a><a href="#robot-workshop">Свой код</a></nav><div class="top-tools"><button class="secondary" id="compact-view" aria-pressed="false" title="Компактный интерфейс">Вид КуМира</button><button class="secondary" id="hide-workspace" title="Alt скрывает, F9 возвращает">Скрыть</button></div></header>
 <main id="top"><section class="section" id="generator"><h1 class="page-title">Поле Робота</h1><div class="modes" aria-label="Способ рисования"><button class="mode active" data-mode="manual">Рисовать</button><button class="mode" data-mode="prompt">Из текста</button><button class="mode" data-mode="upload">Из фото</button></div><div class="workspace"><aside class="controls">
 <div class="panel" data-panel="prompt"><label for="prompt-input">Что нарисовать</label><div class="prompt"><input id="prompt-input" placeholder="Например, цветок"><button type="button" id="generate">Создать</button></div><p class="prompt-status" id="prompt-status" role="status" aria-live="polite"></p><details class="text-examples"><summary>Примеры</summary><div class="suggestions"><button>Дед Мороз</button><button>Снеговик</button><button>Новогодняя ёлка</button><button>Снежинка</button><button>Ёлочный шар</button><button>Колокольчик</button><button>Леденец</button><button>Олень</button><button>Сани</button><button>Подарок</button><button>Венок</button><button>Варежка</button><button>Новогодний носок</button><button>Фейерверк</button><button>Часы</button><button>робот</button><button>кот</button><button>машина</button></div></details></div>
@@ -245,33 +226,9 @@ function toggleCompact(){compact=!compact;document.body.classList.toggle('kumir-
 $('#compact-view').onclick=toggleCompact;
 const hiddenScreen=$('#hidden-workspace');function toggleScreen(force){screenHidden=typeof force==='boolean'?force:!screenHidden;hiddenScreen.hidden=!screenHidden;document.body.classList.toggle('screen-hidden',screenHidden);if(screenHidden){previousFocus=document.activeElement;hiddenScreen.focus({preventScroll:true})}else if(previousFocus)previousFocus.focus({preventScroll:true})}
 $('#hide-workspace').onclick=()=>toggleScreen(true);hiddenScreen.onclick=()=>toggleScreen(false);
-document.addEventListener('keydown',e=>{if($('#welcome').open)return;if((e.key==='F9'||e.key==='Escape')&&screenHidden){e.preventDefault();toggleScreen(false);return}if(e.key==='Alt'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){altOnly=true;e.preventDefault()}else if(e.key!=='Alt')altOnly=false});
+document.addEventListener('keydown',e=>{if((e.key==='F9'||e.key==='Escape')&&screenHidden){e.preventDefault();toggleScreen(false);return}if(e.key==='Alt'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){altOnly=true;e.preventDefault()}else if(e.key!=='Alt')altOnly=false});
 document.addEventListener('keyup',e=>{if(e.key==='Alt'){const use=altOnly;altOnly=false;if(use){e.preventDefault();toggleScreen()}}});
 if(location.protocol==='file:'){$('#download-offline').hidden=true;$('#offline-state').textContent='Офлайн-копия: интернет не нужен.'}
 else if(location.protocol==='https:'&&'serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('#offline-state').textContent='Офлайн-доступ готов в этом браузере.'}).catch(()=>{$('#offline-state').textContent='Офлайн-ссылка не настроилась. Скачай HTML, чтобы работать без интернета.'})}
-</script><script>
-(()=>{
- const splash=document.getElementById('welcome');
- if(typeof splash.showModal!=='function'||location.hash)return;
- const start=document.getElementById('welcome-start');
- const fieldTitle=document.querySelector('#generator h1');
- let closing=false;
- function finish(){
-   splash.close();
-   fieldTitle.setAttribute('tabindex','-1');
-   fieldTitle.focus({preventScroll:true});
- }
- function enter(){
-   if(closing)return;
-   closing=true;
-   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
-   const timeout=setTimeout(finish,420);
-   splash.addEventListener('animationend',e=>{if(e.target===splash&&e.animationName==='welcomeOut'){clearTimeout(timeout);finish()}});
-   splash.classList.add('leaving');
- }
- start.addEventListener('click',enter);
- splash.addEventListener('cancel',e=>{e.preventDefault();enter()});
- splash.showModal();
-})();
 </script></body></html>
 
