@@ -77,7 +77,7 @@ body.screen-hidden{overflow:hidden}body.screen-hidden>*:not(#hidden-workspace){v
 <button type="button" id="field-pan" aria-pressed="false" title="Перетаскивать поле, не меняя рисунок">Рука</button>
 </div><div class="field-reveal"><div class="grid-shell" id="field-viewport" tabindex="0" role="region" aria-label="Поле Робота" title="Колесо: масштаб от центра поля. Клавиши в фокусе поля: +, −, 0."><div id="field-stage"><div id="pixel-grid" class="pixel-grid" aria-label="Поле рисунка"></div></div></div></div><div class="legend"><span><i class="start"></i> старт Робота</span><span><i class="painted"></i> закрашенная клетка</span><span class="route" id="route-info">Маршрут: 0 команд</span></div><p id="route-error" role="status" hidden></p><div class="practice"><button class="secondary" id="playback">Показать маршрут</button></div><p id="sim-info" role="status"></p></div></div></section>
 <section class="section code-section" id="result"><div class="section-title light"><h2>Код</h2></div><div class="code-tabs"><button class="code-tab active" data-code="robot">Робот</button><button class="code-tab" data-code="turtle">Черепаха</button></div><div class="code-options"><label for="code-style">Запись программы:</label> <select id="code-style"><option value="plain">Обычные команды</option><option value="loops">Через циклы</option><option value="patterns">Через циклы с закраской</option><option value="explained">С пояснениями</option><option value="while">Пока и если</option></select><button class="secondary" id="download-field">Скачать поле .fil</button></div><div class="code-card"><div class="toolbar"><span id="code-file">robot_picture.kum</span><div><button id="download">Скачать .kum</button><button class="copy" id="copy-code">Скопировать код</button></div></div><div class="code-body"><pre class="nums" id="nums">1</pre><pre id="code"></pre></div><div class="code-footer"><span id="summary">Исполнитель: Робот</span><button id="copy-commands">Только команды</button></div></div></section>
-<section class="section robot-workshop" id="robot-workshop"><h2>Свой код</h2><p>Выполняется на поле Робота.</p><label for="own-program">Программа</label><textarea id="own-program" spellcheck="false" rows="9" placeholder="Например:&#10;нц пока справа свободно&#10;  вправо&#10;  закрасить&#10;кц"></textarea><div class="practice"><button class="button" id="run-own">Запустить</button><button class="secondary" id="copy-into-own">Вставить код с поля</button></div><p id="own-result" role="status"></p></section><section class="section help" id="help"><details class="note"><summary>Как открыть в КуМире</summary><p>Скачай программу .kum. Если есть стены или другой старт, скачай и загрузи в окно Робота поле .fil. Затем запусти программу.</p></details><details class="note"><summary>Шпаргалка для Робота: циклы и условия</summary><p><code>нц 5 раз</code> выполняет команды до <code>кц</code> пять раз. Для числа клеток, которое заранее неизвестно, можно писать <code>нц пока справа свободно</code>. Условие <code>если сверху стена то</code> завершается <code>все</code>. Режим «Через циклы» собирает повторы. В режиме «Пока и если» цикл сразу проверяет остаток шагов и свободный путь. «Если» используется для одиночных шагов и закраски. Оба режима строят решение для текущего поля.</p></details></section></main>
+<section class="section robot-workshop" id="robot-workshop"><h2>Свой код</h2><p>Выполняется на поле Робота.</p><label for="own-program">Программа</label><textarea id="own-program" spellcheck="false" rows="9" placeholder="Например:&#10;нц пока справа свободно&#10;  вправо&#10;  закрасить&#10;кц"></textarea><div class="practice"><button class="button" id="run-own">Запустить</button><button class="secondary" id="copy-into-own">Вставить код с поля</button></div><p id="own-result" role="status"></p></section><section class="section help" id="help"><details class="note"><summary>Как открыть в КуМире</summary><p>Скачай программу .kum. Если есть стены или другой старт, скачай и загрузи в окно Робота поле .fil. Затем запусти программу.</p></details><details class="note"><summary>Шпаргалка для Робота: циклы и условия</summary><p><code>нц 5 раз</code> выполняет команды до <code>кц</code> пять раз. Для числа клеток, которое заранее неизвестно, можно писать <code>нц пока справа свободно</code>. Условие <code>если сверху стена то</code> завершается <code>все</code>. Режим «Через циклы» собирает повторы. В режиме «Пока и если» Робот идёт «пока свободно», если маршрут заканчивается у стены или края поля. Если нужно остановиться раньше, используется «нц N раз», без переменной-счётчика. Оба режима строят решение для текущего поля.</p></details></section></main>
 <aside class="offline-bar"><a href="./index.html" download="Kumir-Studio.html" id="download-offline">Скачать HTML для работы без интернета</a><span id="offline-state" role="status">Для офлайн-ссылки сначала открой сайт с интернетом.</span></aside><div id="hidden-workspace" tabindex="-1" aria-label="Рабочее поле скрыто" hidden><div class="hidden-options"><a id="open-yandex-fallback" href="https://ya.ru/" target="_blank" rel="noopener noreferrer" hidden>Открыть Яндекс</a><button type="button" id="restore-workspace" aria-label="Вернуться к полю" title="Вернуться к полю (F9)"></button></div></div><canvas id="image-canvas" hidden></canvas>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let size=24,grid=[],history=[],hi=-1,tool='paint',stroke=null,source='prompt',raf=0,executor='robot',lastImage=null;
@@ -216,7 +216,8 @@ function explainedLines(plan){return ['| Старт: столбец '+(start[0]+
 const codeStyles=['plain','loops','patterns','explained','while'];
 function whileIfLines(plan){
   const directions={'вправо':'справа','вниз':'снизу','влево':'слева','вверх':'сверху'};
-  let hasLoop=false;const out=[],a=plan.steps;
+  const out=[],a=plan.steps;
+  let position=start[1]*size+start[0];
   const paint=(indent)=>out.push(indent+'если клетка чистая то',indent+'  закрасить',indent+'все');
   for(let i=0;i<a.length;){
     const op=a[i];
@@ -225,17 +226,21 @@ function whileIfLines(plan){
     let j=i+(paired?2:1);
     if(paired){while(a[j]===op&&a[j+1]==='закрасить')j+=2}
     else while(a[j]===op&&!(a[j+1]==='закрасить'&&a[j+2]===op&&a[j+3]==='закрасить'))j++;
-    const count=(j-i)/(paired?2:1);
-    if(count===1){out.push('если '+directions[op]+' свободно то','  '+op,'все');}
-    else{
-      hasLoop=true;
-      out.push('шагов := '+count,'нц пока шагов > 0 и '+directions[op]+' свободно','  '+op);
+    const count=(j-i)/(paired?2:1),k=dir.findIndex(d=>d[2]===op),free=directions[op]+' свободно';
+    for(let n=0;n<count;n++)position=walk(position,k);
+    if(count===1){out.push('если '+free+' то','  '+op,'все')}
+    else if(walk(position,k)<0){
+      out.push('нц пока '+free,'  '+op);
       if(paired)paint('  ');
-      out.push('  шагов := шагов - 1','кц');
+      out.push('кц');
+    }else{
+      out.push('нц '+count+' раз','  если '+free+' то','    '+op);
+      if(paired)paint('    ');
+      out.push('  все','кц');
     }
     i=j;
   }
-  return hasLoop?['цел шагов',...out]:out;
+  return out;
 }
 function fieldData(){const masks=new Map();const set=(x,y,n)=>{const i=y*size+x;masks.set(i,(masks.get(i)||0)|n)};for(const w of walls){const parts=w.split(','),x=+parts[0],y=+parts[1];if(parts[2]==='r'){set(x,y,2);set(x+1,y,1)}else{set(x,y,4);set(x,y+1,8)}}return [size+' '+size,start.join(' '),...[...masks].sort(([a],[b])=>a-b).map(([p,v])=>(p%size)+' '+Math.floor(p/size)+' '+v+' 0 0.000000 0.000000 $ $')].join('\n')+'\n'}
 function turtleCommands(){const p=[];for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(grid[y][x]&&(!grid[y-1]?.[x]||!grid[y+1]?.[x]||!grid[y][x-1]||!grid[y][x+1]))p.push([x,y]);if(!p.length)return[];return['поднять хвост',`в точку(${p[0][0]*10}, ${-p[0][1]*10})`,'опустить хвост',...p.slice(1).map(v=>`в точку(${v[0]*10}, ${-v[1]*10})`)]}
