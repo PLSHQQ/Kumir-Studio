@@ -24,27 +24,24 @@ body.screen-hidden{overflow:hidden}body.screen-hidden>*:not(#hidden-workspace){v
   html:not(:has(:target)) #generator .page-title,
   html:not(:has(:target)) #generator .modes,
   html:not(:has(:target)) #generator .workspace{
-    animation:studio-arrive .6s cubic-bezier(.22,1,.36,1) both;
+    animation:studio-arrive 5s ease-out both;
   }
-  html:not(:has(:target)) #generator .modes{animation-delay:.045s}
-  html:not(:has(:target)) #generator .workspace{animation-delay:.085s}
   html:not(:has(:target)) .topbar::after{
     content:"";position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none;
     background:linear-gradient(90deg,transparent 4%,#8b6cff 32%,#62e2e8 61%,#cafa42 82%,transparent 99%);
-    transform-origin:left;animation:studio-trace .74s cubic-bezier(.22,1,.36,1) both;
+    transform-origin:left;animation:studio-trace 5s cubic-bezier(.22,.62,.35,1) both;
   }
   html:not(:has(:target)) .field-reveal::after{
     content:"";position:absolute;inset:2px;z-index:1;pointer-events:none;
     background:linear-gradient(118deg,transparent 33%,#8b6cff18 44%,#62e2e82b 52%,#cafa4216 58%,transparent 69%);
     background-size:260% 100%;background-repeat:no-repeat;
-    animation:studio-field-sweep .86s .07s cubic-bezier(.2,.65,.3,1) both;
+    animation:studio-field-sweep 5s cubic-bezier(.28,.56,.38,1) both;
   }
   html:not(:has(:target)) #generator .workspace:focus-within{animation:none}
-  html:not(:has(:target)) .field-reveal:focus-within::after{animation:none;opacity:0}
 }
 @keyframes studio-arrive{
-  from{opacity:.64;translate:0 9px}
-  to{opacity:1;translate:0 0}
+  0%{opacity:.66;translate:0 9px}
+  28%,100%{opacity:1;translate:0 0}
 }
 @keyframes studio-trace{
   0%{opacity:0;transform:scaleX(.12)}
