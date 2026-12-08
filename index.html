@@ -50,9 +50,12 @@ body.screen-hidden{overflow:hidden}body.screen-hidden>*:not(#hidden-workspace){v
 .field-zoom button[aria-pressed=true]{color:var(--white);background:var(--ink)}
 .field-zoom button:focus-visible,#field-viewport:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 #field-zoom-fit{min-width:60px;font-variant-numeric:tabular-nums}
-#field-viewport{display:block;place-items:normal;width:100%;max-width:560px;aspect-ratio:1;padding:0;overflow:auto;overscroll-behavior:contain}
+#field-viewport{display:block;place-items:normal;width:100%;max-width:560px;aspect-ratio:1;padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+#field-viewport::-webkit-scrollbar{display:none}
 #field-stage{justify-self:start;min-width:100%;min-height:100%;display:grid;place-items:center}
 #field-stage #pixel-grid{width:100%;max-width:none;flex:none}
+#field-stage .cell{min-width:0;min-height:0}
+#field-stage .field-tiny .cell{border:0}
 #field-viewport.field-hand #pixel-grid{touch-action:pan-x pan-y;cursor:grab}
 #field-viewport.field-hand{cursor:grab}
 #field-viewport.field-moving,#field-viewport.field-moving #pixel-grid{cursor:grabbing}
@@ -68,7 +71,7 @@ body.screen-hidden{overflow:hidden}body.screen-hidden>*:not(#hidden-workspace){v
 <button type="button" id="field-zoom-fit" aria-label="Вписать поле" title="Вписать поле">100%</button>
 <button type="button" id="field-zoom-in" aria-label="Увеличить масштаб">+</button>
 <button type="button" id="field-pan" aria-pressed="false" title="Перетаскивать поле, не меняя рисунок">Рука</button>
-</div><div class="grid-shell" id="field-viewport" tabindex="0" role="region" aria-label="Поле Робота" title="Колесо над полем: масштаб. Когда поле в фокусе: +, −, 0."><div id="field-stage"><div id="pixel-grid" class="pixel-grid" aria-label="Поле рисунка"></div></div></div><div class="legend"><span><i class="start"></i> старт Робота</span><span><i class="painted"></i> закрашенная клетка</span><span class="route" id="route-info">Маршрут: 0 команд</span></div><p id="route-error" role="status" hidden></p><div class="practice"><button class="secondary" id="playback">Показать маршрут</button></div><p id="sim-info" role="status"></p></div></div></section>
+</div><div class="grid-shell" id="field-viewport" tabindex="0" role="region" aria-label="Поле Робота" title="Колесо: масштаб от центра поля. Клавиши в фокусе поля: +, −, 0."><div id="field-stage"><div id="pixel-grid" class="pixel-grid" aria-label="Поле рисунка"></div></div></div><div class="legend"><span><i class="start"></i> старт Робота</span><span><i class="painted"></i> закрашенная клетка</span><span class="route" id="route-info">Маршрут: 0 команд</span></div><p id="route-error" role="status" hidden></p><div class="practice"><button class="secondary" id="playback">Показать маршрут</button></div><p id="sim-info" role="status"></p></div></div></section>
 <section class="section code-section" id="result"><div class="section-title light"><h2>Код</h2></div><div class="code-tabs"><button class="code-tab active" data-code="robot">Робот</button><button class="code-tab" data-code="turtle">Черепаха</button></div><div class="code-options"><label for="code-style">Запись программы:</label> <select id="code-style"><option value="plain">Обычные команды</option><option value="loops">Через циклы</option><option value="patterns">Через циклы с закраской</option><option value="explained">С пояснениями</option><option value="while">Пока и если</option></select><button class="secondary" id="download-field">Скачать поле .fil</button></div><div class="code-card"><div class="toolbar"><span id="code-file">robot_picture.kum</span><div><button id="download">Скачать .kum</button><button class="copy" id="copy-code">Скопировать код</button></div></div><div class="code-body"><pre class="nums" id="nums">1</pre><pre id="code"></pre></div><div class="code-footer"><span id="summary">Исполнитель: Робот</span><button id="copy-commands">Только команды</button></div></div></section>
 <section class="section robot-workshop" id="robot-workshop"><h2>Свой код</h2><p>Выполняется на поле Робота.</p><label for="own-program">Программа</label><textarea id="own-program" spellcheck="false" rows="9" placeholder="Например:&#10;нц пока справа свободно&#10;  вправо&#10;  закрасить&#10;кц"></textarea><div class="practice"><button class="button" id="run-own">Запустить</button><button class="secondary" id="copy-into-own">Вставить код с поля</button></div><p id="own-result" role="status"></p></section><section class="section help" id="help"><details class="note"><summary>Как открыть в КуМире</summary><p>Скачай программу .kum. Если есть стены или другой старт, скачай и загрузи в окно Робота поле .fil. Затем запусти программу.</p></details><details class="note"><summary>Шпаргалка для Робота: циклы и условия</summary><p><code>нц 5 раз</code> выполняет команды до <code>кц</code> пять раз. Для числа клеток, которое заранее неизвестно, можно писать <code>нц пока справа свободно</code>. Условие <code>если сверху стена то</code> завершается <code>все</code>. Режим «Через циклы» собирает повторы. В режиме «Пока и если» счётчик ограничивает число шагов, а «если» проверяет стену перед движением. Оба режима строят решение для текущего поля.</p></details></section></main>
 <aside class="offline-bar"><a href="./index.html" download="Kumir-Studio.html" id="download-offline">Скачать HTML для работы без интернета</a><span id="offline-state" role="status">Для офлайн-ссылки сначала открой сайт с интернетом.</span></aside><div id="hidden-workspace" tabindex="-1" aria-label="Рабочее поле скрыто" hidden><div class="hidden-options"><a id="open-yandex-fallback" href="https://ya.ru/" target="_blank" rel="noopener noreferrer" hidden>Открыть Яндекс</a><button type="button" id="restore-workspace" aria-label="Вернуться к полю" title="Вернуться к полю (F9)"></button></div></div><canvas id="image-canvas" hidden></canvas>
@@ -82,7 +85,7 @@ function readDraft(){try{const d=JSON.parse(localStorage.getItem(draftKey));if(d
 function snap(){history=history.slice(0,hi+1);history.push({size,walls:[...walls],start:[...start],grid:grid.map(r=>[...r]),name:$('#drawing-name').textContent,source});if(history.length>60)history.shift();hi=history.length-1;buttons();saveDraft()}
 function buttons(){$('#undo').disabled=hi<=0;$('#redo').disabled=hi>=history.length-1}
 function restore(i){const d=history[i];if(!d||hi===i)return;const changed=size!==d.size;size=d.size;grid=d.grid.map(r=>[...r]);walls=new Set(d.walls||[]);start=[...(d.start||[0,0])];source=d.source;hi=i;$('#drawing-name').textContent=d.name;$('#grid-size').value=String(size);if(changed)mount();buttons();updateCode();saveDraft()}
-function mount(){clearWallPreview();const el=$('#pixel-grid');el.innerHTML='';el.style.gridTemplateColumns='repeat('+size+',1fr)';const frag=document.createDocumentFragment();for(let i=0;i<size*size;i++){const c=document.createElement('div');c.className='cell';frag.append(c)}el.append(frag)}
+function mount(){clearWallPreview();const el=$('#pixel-grid');el.innerHTML='';el.style.gridTemplateColumns=el.style.gridTemplateRows='repeat('+size+',minmax(0,1fr))';el.classList.toggle('field-tiny',el.getBoundingClientRect().width/size<4);const frag=document.createDocumentFragment();for(let i=0;i<size*size;i++){const c=document.createElement('div');c.className='cell';frag.append(c)}el.append(frag)}
 function resize(n){finish();n=+n;if(!sizes.includes(n)||n===size)return;const old=grid;size=n;start=start.map(v=>Math.min(v,n-1));walls=new Set([...walls].filter(k=>validWall(k,n)));grid=blank();for(let y=0;y<n;y++)for(let x=0;x<n;x++)grid[y][x]=old[y]?.[x]??false;mount();snap();updateCode()}
 function cell(e){const g=$('#pixel-grid'),r=g.getBoundingClientRect(),x=e.clientX-r.left-g.clientLeft,y=e.clientY-r.top-g.clientTop,w=g.clientWidth,h=g.clientHeight;if(!w||!h||x<0||y<0||x>=w||y>=h)return null;return [Math.floor(x*size/w),Math.floor(y*size/h)]}
 function segment(from,to,v){let [x,y]=from;const [tx,ty]=to,dx=Math.abs(tx-x),dy=-Math.abs(ty-y),sx=x<tx?1:-1,sy=y<ty?1:-1;let err=dx+dy,changed=false;for(;;){if(grid[y][x]!==v){grid[y][x]=v;changed=true}if(x===tx&&y===ty)break;const e2=2*err;if(e2>=dy){err+=dy;x+=sx}if(e2<=dx){err+=dx;y+=sy}}return changed}
@@ -91,21 +94,23 @@ function finish(e){if(!stroke||(e&&e.pointerId!==stroke.id))return;const old=str
 const drawGrid=$('#pixel-grid');drawGrid.addEventListener('pointerdown',e=>{if(fieldHand||stroke||e.button!==0||!cell(e))return;e.preventDefault();if(tool==='wall'){const edge=wallAt(e);if(edge){const removed=walls.delete(edge);if(!removed)walls.add(edge);$('#wall-feedback').textContent=removed?'Стена убрана.':'Стена поставлена.';snap();updateCode();if(e.pointerType!=='touch')showWallPreview(e)}return}if(tool==='start'){const p=cell(e);if(p[0]!==start[0]||p[1]!==start[1]){start=p;snap();updateCode()}return}stroke={id:e.pointerId,last:null,value:tool==='paint',changed:false};drawGrid.setPointerCapture(e.pointerId);move(e)});drawGrid.addEventListener('pointermove',e=>{if(fieldHand)return;if(tool==='wall'){showWallPreview(e);return}move(e)});drawGrid.addEventListener('pointerleave',clearWallPreview);drawGrid.addEventListener('pointerup',e=>{move(e);finish(e)});drawGrid.addEventListener('pointercancel',finish);drawGrid.addEventListener('lostpointercapture',finish);
 const fieldViewport=$('#field-viewport'),fieldStage=$('#field-stage'),fieldPlus=$('#field-zoom-in'),fieldMinus=$('#field-zoom-out'),fieldFit=$('#field-zoom-fit'),fieldPan=$('#field-pan');
 let fieldZoom=0,fieldHand=false,fieldDrag=null;
-function setFieldZoom(next,anchor,reset=false){
+const fieldZoomMin=-10,fieldZoomMax=10; // Whole 1.25× steps inside the native 0.1–10× limits.
+function setFieldZoom(next,reset=false){
   const before=drawGrid.getBoundingClientRect(),frame=fieldViewport.getBoundingClientRect();
   if(!frame.width)return;
-  const x=anchor?.clientX??frame.left+fieldViewport.clientWidth/2,y=anchor?.clientY??frame.top+fieldViewport.clientHeight/2;
+  const x=frame.left+fieldViewport.clientWidth/2,y=frame.top+fieldViewport.clientHeight/2;
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   const relX=clamp((x-before.left)/(before.width||1),0,1),relY=clamp((y-before.top)/(before.height||1),0,1);
-  fieldZoom=clamp(next,-3,5);
+  fieldZoom=clamp(next,fieldZoomMin,fieldZoomMax);
   const factor=1.25**fieldZoom,side=Math.max(1,Math.floor(frame.width*factor));
   fieldStage.style.width=fieldStage.style.height=drawGrid.style.width=drawGrid.style.height=side+'px';
+  drawGrid.classList.toggle('field-tiny',side/size<4);
   const after=drawGrid.getBoundingClientRect();
   if(reset){fieldViewport.scrollLeft=fieldViewport.scrollTop=0;}
   else{fieldViewport.scrollLeft+=after.left+after.width*relX-x;fieldViewport.scrollTop+=after.top+after.height*relY-y;}
   fieldFit.textContent=Math.round(100*factor)+'%';
   fieldFit.setAttribute('aria-label','Вписать поле. Текущий масштаб '+fieldFit.textContent);
-  fieldMinus.disabled=fieldZoom<=-3;fieldPlus.disabled=fieldZoom>=5;
+  fieldMinus.disabled=fieldZoom<=fieldZoomMin;fieldPlus.disabled=fieldZoom>=fieldZoomMax;
   clearWallPreview();
 }
 function toggleFieldHand(on){
@@ -113,18 +118,18 @@ function toggleFieldHand(on){
 }
 fieldPlus.onclick=()=>setFieldZoom(fieldZoom+1);
 fieldMinus.onclick=()=>setFieldZoom(fieldZoom-1);
-fieldFit.onclick=()=>setFieldZoom(0,null,true);
+fieldFit.onclick=()=>setFieldZoom(0,true);
 fieldPan.onclick=()=>{finish();toggleFieldHand(!fieldHand)};
 fieldViewport.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();setFieldZoom(fieldZoom+(e.key==='-'?-1:1))}
-  if(e.key==='0'){e.preventDefault();setFieldZoom(0,null,true)}
+  if(e.key==='0'){e.preventDefault();setFieldZoom(0,true)}
 });
 fieldViewport.addEventListener('wheel',e=>{
   if(stroke||fieldDrag||!e.deltaY||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
   const next=fieldZoom+(e.deltaY<0?1:-1);
-  if(next<-3||next>5){if(e.ctrlKey||e.metaKey)e.preventDefault();return}
-  e.preventDefault();setFieldZoom(next,e);
+  e.preventDefault();
+  if(next>=fieldZoomMin&&next<=fieldZoomMax)setFieldZoom(next);
 },{passive:false});
 fieldViewport.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch'||fieldDrag||!(e.button===1||(fieldHand&&e.button===0)))return;
@@ -139,7 +144,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])fieldViewp
   if(fieldDrag?.id!==e.pointerId)return;fieldDrag=null;fieldViewport.classList.remove('field-moving');
 });
 let fieldLayoutWidth=0;
-function layoutField(){const w=fieldViewport.getBoundingClientRect().width;if(w&&w!==fieldLayoutWidth){fieldLayoutWidth=w;setFieldZoom(fieldZoom,null,fieldZoom===0)}}
+function layoutField(){const w=fieldViewport.getBoundingClientRect().width;if(w&&w!==fieldLayoutWidth){fieldLayoutWidth=w;setFieldZoom(fieldZoom,fieldZoom===0)}}
 function render(){$$('#pixel-grid .cell').forEach((c,i)=>{const y=Math.floor(i/size),x=i%size;c.classList.toggle('paint',grid[y][x]);c.classList.toggle('start',x===start[0]&&y===start[1]);c.classList.toggle('wr',walls.has(x+','+y+',r'));c.classList.toggle('wd',walls.has(x+','+y+',d'));c.classList.toggle('unreachable',executor==='robot'&&grid[y][x]&&!!cachedPlan?.unreachable.has(i));c.classList.toggle('trace',!!preview?.painted.has(i));c.classList.toggle('bot',preview?.pos===i)});const n=grid.flat().filter(Boolean).length;$('#cell-count').textContent=n+' закрашенных клеток'}function px(x,y,v=true){x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<size&&y<size)grid[y][x]=v}
 function line(x0,y0,x1,y1){let dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,e=dx+dy;while(1){px(x0,y0);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}function circle(cx,cy,r,fill=false){for(let y=0;y<size;y++)for(let x=0;x<size;x++){const d=Math.hypot(x-cx,y-cy);if(fill?d<=r:Math.abs(d-r)<.7)px(x,y)}}function rect(x,y,w,h,fill=false){for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)if(fill||yy===y||yy===y+h-1||xx===x||xx===x+w-1)px(xx,yy)}
 function flower(){const c=Math.floor(size/2),y=Math.floor(size*.36),r=Math.max(2,Math.floor(size/9));circle(c,y-r,r,1);circle(c-r,y,r,1);circle(c+r,y,r,1);circle(c,y+r,r,1);circle(c,y,r-1,1);line(c,y+r,c,size-3);line(c,Math.floor(size*.7),c-3,Math.floor(size*.65));line(c,Math.floor(size*.78),c+3,Math.floor(size*.72))}function heart(){const c=size/2,t=size*.25;for(let y=0;y<size;y++)for(let x=0;x<size;x++){const nx=(x-c)/(size*.27),ny=(y-(t+size*.22))/(size*.27);if(Math.pow(nx*nx+ny*ny-1,3)-nx*nx*Math.pow(ny,3)<=0)px(x,y)}}
