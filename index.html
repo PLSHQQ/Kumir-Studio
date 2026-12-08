@@ -26,33 +26,26 @@ body.screen-hidden{overflow:hidden}body.screen-hidden>*:not(#hidden-workspace){v
   html:not(:has(:target)) #generator .workspace{
     animation:studio-arrive 5s ease-out both;
   }
-  html:not(:has(:target)) .topbar::after{
-    content:"";position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none;
-    background:linear-gradient(90deg,transparent 4%,#8b6cff 32%,#62e2e8 61%,#cafa42 82%,transparent 99%);
-    transform-origin:left;animation:studio-trace 5s cubic-bezier(.22,.62,.35,1) both;
+  html:not(:has(:target)) body::after{
+    content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;
+    opacity:0;
+    background:linear-gradient(115deg,#ff385c 2%,#ff943d 17%,#ffe953 31%,#4bea8b 45%,#3ad9ff 59%,#587fff 73%,#a15fff 87%,#ff76bf 100%);
+    background-size:120% 120%;
+    animation:studio-rainbow 5s ease-in-out both;
   }
-  html:not(:has(:target)) .field-reveal::after{
-    content:"";position:absolute;inset:2px;z-index:1;pointer-events:none;
-    background:linear-gradient(118deg,transparent 33%,#8b6cff18 44%,#62e2e82b 52%,#cafa4216 58%,transparent 69%);
-    background-size:260% 100%;background-repeat:no-repeat;
-    animation:studio-field-sweep 5s cubic-bezier(.28,.56,.38,1) both;
-  }
+  html:not(:has(:target)) body.screen-hidden::after{visibility:hidden}
   html:not(:has(:target)) #generator .workspace:focus-within{animation:none}
 }
 @keyframes studio-arrive{
   0%{opacity:.66;translate:0 9px}
   28%,100%{opacity:1;translate:0 0}
 }
-@keyframes studio-trace{
-  0%{opacity:0;transform:scaleX(.12)}
-  36%{opacity:.9}
-  78%{opacity:.65}
-  100%{opacity:0;transform:scaleX(1)}
-}
-@keyframes studio-field-sweep{
-  0%{opacity:0;background-position:100% 0}
-  23%{opacity:1}
-  100%{opacity:0;background-position:0 0}
+@keyframes studio-rainbow{
+  0%{opacity:0;background-position:0 40%}
+  23%{opacity:.64}
+  51%{opacity:.48;background-position:50% 50%}
+  83%{opacity:.14}
+  100%{opacity:0;background-position:100% 60%}
 }
 </style><style>
 .field-zoom{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;margin:6px auto;max-width:560px}
